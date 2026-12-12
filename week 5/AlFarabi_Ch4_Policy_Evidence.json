@@ -1,0 +1,364 @@
+{
+  "institution": "Al-Farabi Kazakh National University",
+  "scenario": "fictional Alatau Research Services",
+  "reference_date": "2026-11-13",
+  "policy": {
+    "policy_id": "ISSP-AI-01",
+    "version": "0.1",
+    "status": "student draft",
+    "title": "Responsible Use of Generative AI",
+    "owner": "Security Lead",
+    "approver": "Director, Alatau Research Services",
+    "effective_date": "2026-12-15",
+    "review_due": "2027-06-15",
+    "purpose_scope": "How all staff, contractors and visitors may use generative AI tools with Alatau information, on any device; covers prompts, uploads and outputs.",
+    "authorised_use": "Approved organisational tenant for Public and Internal information (drafting, summarising, grammar, code explanation); public AI only for released Public content; human review of all output; disclosure of AI assistance.",
+    "prohibited_use": "No Restricted participant information, credentials or unpublished confidential records in any AI tool; no AI-only decisions about people; no unapproved tools or gateway bypass.",
+    "systems_management": "IT-managed tenant with no-training terms; gateway allows the tenant and blocks unapproved AI destinations, logging date/user/destination only; 90-day chat retention; 90-day access reviews.",
+    "reporting_enforcement": "Report mistakes within 24 hours to the Security Lead role via the service desk; prompt reporting of honest mistakes is treated as learning; deliberate or repeated breaches lead to access removal and the disciplinary procedure, applied uniformly.",
+    "review_modification": "Six-monthly review by the Security Lead, plus after serious incidents or major tool changes; Director approves new versions; staff are notified.",
+    "exceptions": "Written request to the Security Lead; risk review with the data owner; named owner, compensating controls, expiry within 90 days; never for Restricted data, credentials or unpublished confidential records.",
+    "liability_limits": "The organisation is not responsible for content produced outside this policy; the policy does not limit legal rights; legal duties must be verified by the legal adviser."
+  },
+  "policy_text": "Purpose and scope. This policy explains how staff of Alatau Research Services may use generative AI tools safely. Generative AI means software that creates text, code or images from a prompt. The policy applies to all 80 staff, contractors and visitors who handle our information, on any device. It covers prompts, uploaded files and the output you receive. The Security Lead owns this policy. Managers make sure their teams follow it.\n\nAuthorised use. You may use the approved organisational AI tenant for Public and Internal information. Good uses include drafting emails, summarising Internal notes, improving grammar and explaining code. Sign in with your work account, because personal accounts are not approved. Before you paste real research notes, try a short made-up example first. For example: \"Summarise this note: Participant P-000 liked the new timetable.\" Public AI services may receive Public content only after the content owner has approved its release. You must check every output before you use it. AI can invent facts, quotes and references. If AI helped to write a document that leaves the organisation, say so in the document.\n\nProhibited use. Never enter Restricted information into any AI tool. This includes participant records, names linked to research data, health details and consent forms. Never enter passwords, keys, access tokens or other credentials. Never enter unpublished confidential records, such as draft contracts, grant reviews or peer-review material. Do not use AI to make final decisions about people, such as hiring or participant selection. Do not use AI tools that IT has not approved, and do not try to bypass the web gateway.\n\nSystems management. The IT Manager runs the approved tenant. Its contract says our prompts are not used to train models. The web gateway allows the approved tenant and blocks AI sites that are not approved. The gateway records the date, the user and the site that was blocked. It does not store the content of your prompts. The tenant keeps chat history for 90 days so that we can investigate incidents. After 90 days the history is deleted. We chose 90 days because it matches our access-review cycle. This period is our own decision and is not a legal requirement. Access is reviewed every 90 days and removed when you leave or change role.\n\nReporting and enforcement. If you entered information that you should not have, report it within 24 hours to the Security Lead role through the service desk. Delete the chat if you can, and note what was shared. We treat honest mistakes that are reported quickly as learning events, not as misconduct. Repeated or deliberate breaches may lead to removal of AI access. They may also lead to action under the staff disciplinary procedure. Managers must apply the same rules to everyone, including senior staff.\n\nExceptions. If your work needs something this policy does not allow, ask the Security Lead before you start. Explain the business need. The Security Lead will review the risk with the data owner. An approved exception names an owner, lists extra controls and has an end date of no more than 90 days. Exceptions can never allow Restricted participant data, credentials or unpublished confidential records to be entered into an AI tool.\n\nReview and modification. The Security Lead reviews this policy every six months. A review is also done after a serious incident or a major change in AI tools. Staff can suggest changes through the service desk. The Director approves each new version. We will tell all staff about the changes and give them time to read the new version.\n\nLimitation of liability. Alatau Research Services is not responsible for content that staff produce with AI tools outside this policy. Nothing in this policy limits anyone's rights under law. The rules here are organisational requirements. Any legal duties, for example under Kazakhstan's personal data law, must be checked by the legal adviser against the current official text.",
+  "mandatory_rules": [
+    {
+      "id": "AI-R1",
+      "actor": "All staff",
+      "action": "must not enter Restricted participant information into any AI tool",
+      "condition": "always; no exception may override",
+      "evidence": "DLP/gateway alert counts and incident register (no prompt content stored)",
+      "risk_id": "R1"
+    },
+    {
+      "id": "AI-R2",
+      "actor": "All staff",
+      "action": "must use only the approved organisational tenant for Internal information",
+      "condition": "whenever Internal information is processed by AI",
+      "evidence": "Gateway logs of blocked unapproved AI destinations (date, user, site)",
+      "risk_id": "R2"
+    },
+    {
+      "id": "AI-R3",
+      "actor": "Author of any document leaving the organisation",
+      "action": "must review AI output for accuracy and disclose AI assistance",
+      "condition": "before external release",
+      "evidence": "Signed release checklist kept with the document",
+      "risk_id": "R3"
+    },
+    {
+      "id": "AI-R4",
+      "actor": "Developers and administrators",
+      "action": "must not enter credentials or keys in prompts and must rotate any exposed secret",
+      "condition": "always; rotation within 24 hours of exposure",
+      "evidence": "Secret-scanning reports and dated rotation tickets",
+      "risk_id": "R4"
+    },
+    {
+      "id": "AI-R5",
+      "actor": "IT Manager",
+      "action": "must review AI tenant access and remove unneeded accounts",
+      "condition": "every 90 days and on every leaver/role change",
+      "evidence": "Access-review record naming reviewer, date and outcome",
+      "risk_id": "R5"
+    },
+    {
+      "id": "AI-R6",
+      "actor": "Any staff member who made a disclosure mistake",
+      "action": "must report it to the Security Lead role via the service desk",
+      "condition": "within 24 hours of noticing",
+      "evidence": "Service-desk ticket timestamps",
+      "risk_id": "R1"
+    }
+  ],
+  "risk_register": [
+    {
+      "id": "R1",
+      "asset": "Restricted participant records",
+      "actor": "Staff member (accidental insider)",
+      "scenario": "Pastes interview transcripts with participant identifiers into a public AI chatbot to summarise them",
+      "impact": 5,
+      "likelihood": 3,
+      "control": "Prohibit Restricted data in any AI tool; approved tenant for Internal work; DLP warning on public AI sites; training",
+      "owner": "Head of Research Data (data owner)",
+      "evidence": "DLP alert log counts; training completion; quarterly incident register",
+      "priority_score": 15
+    },
+    {
+      "id": "R2",
+      "asset": "Internal research notes",
+      "actor": "Staff member using an unapproved public AI service",
+      "scenario": "Internal notes are stored by the provider and may be used for model training or exposed in a breach",
+      "impact": 3,
+      "likelihood": 4,
+      "control": "Approved organisational tenant with no-training contract terms; gateway blocks unapproved AI destinations",
+      "owner": "IT Manager",
+      "evidence": "Gateway rule export; tenant contract; monthly blocked-request report",
+      "priority_score": 12
+    },
+    {
+      "id": "R3",
+      "asset": "Published research outputs and reputation",
+      "actor": "Researcher relying on AI output",
+      "scenario": "Unreviewed AI-generated text with fabricated references or errors is published",
+      "impact": 4,
+      "likelihood": 3,
+      "control": "Mandatory human review and disclosure of AI assistance before release",
+      "owner": "Research Director",
+      "evidence": "Release checklist signed by reviewer; sampled document audits",
+      "priority_score": 12
+    },
+    {
+      "id": "R4",
+      "asset": "Credentials and API keys",
+      "actor": "Developer or administrator",
+      "scenario": "Secrets pasted into prompts while debugging code, then exposed to the AI provider or in shared chat history",
+      "impact": 4,
+      "likelihood": 2,
+      "control": "Prohibit credentials in prompts; secret scanning; immediate rotation procedure",
+      "owner": "Security Lead",
+      "evidence": "Secret-scanning reports; rotation tickets with dates",
+      "priority_score": 8
+    },
+    {
+      "id": "R5",
+      "asset": "AI tenant access rights",
+      "actor": "Former or role-changed staff",
+      "scenario": "Accounts keep AI access after a role change or departure because reviews are not done",
+      "impact": 3,
+      "likelihood": 3,
+      "control": "Role-based access; 90-day access review recording reviewer and outcome",
+      "owner": "IT Manager",
+      "evidence": "Signed quarterly access-review records",
+      "priority_score": 9
+    }
+  ],
+  "classifications": {
+    "1": {
+      "form": "policy",
+      "scope": "EISP",
+      "rationale": "Mandatory, organisation-wide statement of management intent with no technical detail."
+    },
+    "2": {
+      "form": "policy",
+      "scope": "ISSP",
+      "rationale": "Mandatory rule for one issue (use of generative AI) that names the permitted tool and data class; parent: AI ISSP."
+    },
+    "3": {
+      "form": "standard",
+      "scope": "ISSP",
+      "rationale": "Specific, measurable requirement (encryption at rest) that supports the data-classification ISSP; could also be part of a SysSP for each storage system."
+    },
+    "4": {
+      "form": "guideline",
+      "scope": "ISSP",
+      "rationale": "Recommendation (\"consider\") rather than a mandatory rule; supports the AI ISSP."
+    },
+    "5": {
+      "form": "procedure",
+      "scope": "ISSP",
+      "rationale": "Ordered steps for reporting an AI disclosure; implements the reporting section of the AI ISSP."
+    },
+    "6": {
+      "form": "practice",
+      "scope": "SysSP",
+      "rationale": "Evidence that a control was actually performed (a retained quarterly review) for the research-share system; assumed parent: research-share SysSP."
+    },
+    "7": {
+      "form": "standard",
+      "scope": "SysSP",
+      "rationale": "Technical configuration requirement for one named system (default deny on the research-share service)."
+    },
+    "8": {
+      "form": "policy",
+      "scope": "EISP",
+      "rationale": "Board-level assignment of responsibility for the whole security programme."
+    },
+    "9": {
+      "form": "standard",
+      "scope": "ISSP",
+      "rationale": "Measurable requirement (every 90 days, record reviewer and outcome) for AI access; ambiguous - it could sit in the AI-tool SysSP, but it applies to all AI access, so I place it under the AI ISSP."
+    },
+    "10": {
+      "form": "guideline",
+      "scope": "ISSP",
+      "rationale": "\"Where practical\" makes it advisory; supports an authentication / password ISSP."
+    },
+    "11": {
+      "form": "procedure",
+      "scope": "SysSP",
+      "rationale": "Step-by-step leaver process (revoke role, verify denial) for the access-control system; assumed parent: identity-management SysSP."
+    },
+    "12": {
+      "form": "practice",
+      "scope": "SysSP",
+      "rationale": "Dated evidence produced by an administrator showing the configured state of one system (auditor accounts cannot write)."
+    }
+  },
+  "rollout_plan": [
+    {
+      "stage": "development",
+      "owner": "Security Lead with Research Director and IT Manager",
+      "evidence": "Draft v0.1, risk register R1-R5, comments log",
+      "measure": "All five risks mapped to at least one rule",
+      "deadline": "2026-11-27"
+    },
+    {
+      "stage": "approval",
+      "owner": "Director",
+      "evidence": "Signed approval of ISSP-AI-01 v1.0 and legal adviser note",
+      "measure": "Approved version published in the policy library",
+      "deadline": "2026-12-11"
+    },
+    {
+      "stage": "distribution",
+      "owner": "HR / internal communications",
+      "evidence": "Intranet page plus email with delivery report; printed copy at reception",
+      "measure": "Delivery coverage >= 98% of staff and contractors (denominator: active accounts)",
+      "deadline": "2026-12-15"
+    },
+    {
+      "stage": "training and comprehension",
+      "owner": "Security Lead",
+      "evidence": "30-minute session attendance list; scenario quiz results by item",
+      "measure": ">= 90% of staff answer at least 3 of 4 scenario questions correctly",
+      "deadline": "2027-01-15"
+    },
+    {
+      "stage": "acknowledgement",
+      "owner": "HR",
+      "evidence": "Electronic acknowledgement records (ID, version, timestamp)",
+      "measure": "Acknowledgement coverage >= 95% before AI tenant access is granted",
+      "deadline": "2027-01-15"
+    },
+    {
+      "stage": "enforcement",
+      "owner": "IT Manager and line managers",
+      "evidence": "Gateway block reports; incident register; disciplinary outcomes (aggregated)",
+      "measure": "All reported incidents triaged within 2 working days; same response for comparable cases",
+      "deadline": "2027-01-31"
+    },
+    {
+      "stage": "review",
+      "owner": "Security Lead",
+      "evidence": "Review minutes, revision history, updated version",
+      "measure": "Review completed every six months or within 30 days of a serious incident",
+      "deadline": "2027-06-15"
+    }
+  ],
+  "exception_record": {
+    "exception_id": "EX-001",
+    "requester_role": "Research Methods Lecturer (fictional)",
+    "policy_rule_id": "AI-R2",
+    "business_need": "Run a classroom demonstration comparing the approved tenant with a public AI service, using only synthetic, already-published teaching examples.",
+    "risk_owner": "Research Director",
+    "approver": "Security Lead",
+    "compensating_controls": "Synthetic data only, prepared and checked by the Security Lead in advance; dedicated demo account with no access to Internal files; session supervised; chat history deleted after the session.",
+    "start_date": "2026-11-10",
+    "expiry_date": "2026-12-10",
+    "closure_evidence": "Demo account disabled and deletion confirmed in a service-desk ticket; exception closed in the register."
+  },
+  "permission_evidence": {
+    "status": "not run"
+  },
+  "traceability": [
+    {
+      "risk_id": "R1",
+      "rule_id": "AI-R1",
+      "control_id": "C-DLP-01 DLP warning on public AI sites",
+      "test_ids": [
+        "T-DLP-01"
+      ],
+      "evidence_reference": "DLP alert report 2026-12"
+    },
+    {
+      "risk_id": "R1",
+      "rule_id": "AI-R6",
+      "control_id": "C-SD-01 service-desk disclosure category",
+      "test_ids": [
+        "T-SD-01"
+      ],
+      "evidence_reference": "Test ticket 2026-12-03"
+    },
+    {
+      "risk_id": "R2",
+      "rule_id": "AI-R2",
+      "control_id": "C-GW-01 gateway deny unapproved AI",
+      "test_ids": [
+        "T-GW-01",
+        "T-GW-02"
+      ],
+      "evidence_reference": "Notebook Cell 14 assertions"
+    },
+    {
+      "risk_id": "R3",
+      "rule_id": "AI-R3",
+      "control_id": "C-REL-01 release checklist",
+      "test_ids": [],
+      "evidence_reference": ""
+    },
+    {
+      "risk_id": "R4",
+      "rule_id": "AI-R4",
+      "control_id": "C-SEC-01 secret scanning",
+      "test_ids": [
+        "T-SEC-01"
+      ],
+      "evidence_reference": ""
+    },
+    {
+      "risk_id": "R5",
+      "rule_id": "AI-R5",
+      "control_id": "C-IAM-01 role-based access matrix",
+      "test_ids": [
+        "T-ACC-ALL"
+      ],
+      "evidence_reference": "Notebook Cell 12 test table"
+    },
+    {
+      "risk_id": null,
+      "rule_id": null,
+      "control_id": "C-LEGACY-01 old proxy category filter",
+      "test_ids": [],
+      "evidence_reference": ""
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST Cybersecurity Framework 2.0",
+      "version": "2024",
+      "url": "https://doi.org/10.6028/NIST.CSWP.29",
+      "supports": "Governance outcomes for establishing, communicating, enforcing and updating policy",
+      "applicability": "voluntary teaching framework, not proof of Kazakhstan legal compliance"
+    },
+    {
+      "title": "Whitman & Mattord, Management of Information Security, 6th ed., Chapter 4",
+      "version": "6th edition",
+      "url": "course textbook (no URL)",
+      "supports": "Policy hierarchy (EISP/ISSP/SysSP), ISSP structure, policy lifecycle and enforcement guidelines",
+      "applicability": "teaching source for structure; not a legal source"
+    },
+    {
+      "title": "Microsoft Learn: icacls",
+      "version": "accessed 2026-12",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+      "supports": "NTFS inheritance flags (OI)(CI) and /inheritance:r used in the D4 discussion",
+      "applicability": "Windows only; not run in this notebook"
+    },
+    {
+      "title": "Linux acl(5) manual page",
+      "version": "accessed 2026-12",
+      "url": "https://man7.org/linux/man-pages/man5/acl.5.html",
+      "supports": "POSIX permissions and ACL semantics used in the D4 discussion",
+      "applicability": "Linux; Colab demo used only mode bits"
+    },
+    {
+      "title": "Adilet legal information system (Kazakhstan)",
+      "version": "accessed 2026-12",
+      "url": "https://adilet.zan.kz/eng",
+      "supports": "Starting point to locate the current Law of the Republic of Kazakhstan on personal data and its protection",
+      "applicability": "UNRESOLVED: specific duties (consent, cross-border transfer, localisation) not verified by me; legal adviser must confirm current text"
+    }
+  ],
+  "unresolved_issues": []
+}
